@@ -1,0 +1,34 @@
+name: Resmi Gazete RSS
+
+on:
+  schedule:
+    - cron: "15 21 * * *"
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Python hazirla
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: RSS olustur
+        run: python rg_rss.py
+
+      - name: RSS dosyalarini kaydet
+        run: |
+          git config user.name "rss-bot"
+          git config user.email "rss-bot@users.noreply.github.com"
+          git add docs/*.xml
+          git diff --cached --quiet || git commit -m "RSS guncellendi"
+          git push
