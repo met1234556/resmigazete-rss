@@ -1,0 +1,24 @@
+RESMÎ GAZETE RSS ÜRETİCİ (GitHub Actions + GitHub Pages)
+
+Ne yapar?
+Her gün 00.15 ve 06.00'da (TSİ) Resmî Gazete'nin son 7 günlük fihristini okur
+ve iki RSS dosyası üretir:
+  resmigazete.xml         -> tüm mevzuat başlıkları (ilan bölümü hariç)
+  resmigazete-enerji.xml  -> yalnızca elektrik/enerji başlıkları (petrol, LPG, doğal gaz hariç)
+
+Kurulum (bir kez, ~10 dakika):
+1. github.com'da hesap açın (kurum politikanız izin veriyorsa).
+2. "New repository" -> ad: resmigazete-rss -> Public -> Create.
+3. "uploading an existing file" ile bu klasördeki TÜM dosyaları yükleyin
+   (.github klasörü dahil; klasör yapısı korunmalı) -> Commit.
+4. Settings -> Pages -> Source: Deploy from a branch -> Branch: main, Folder: /docs -> Save.
+5. Actions sekmesi -> "Resmi Gazete RSS" -> Run workflow (ilk çalıştırma).
+6. 1-2 dakika sonra RSS adresiniz:
+   https://KULLANICI_ADINIZ.github.io/resmigazete-rss/resmigazete-enerji.xml
+7. Bu adresi Power Automate'te yeni bir "List all RSS feed items" adımına girin.
+
+Kontrol: Actions -> son çalışma -> günlükte "OK ... (N kayıt)" satırları görünmeli.
+"HATA ... HTTP 403" görünürse Resmî Gazete GitHub sunucularını engelliyor demektir;
+bu durumda bu yöntem çalışmaz.
+
+Not: Üretilen RSS resmî bir yayın değildir; mevzuat metinleri resmigazete.gov.tr'den teyit edilmelidir.
